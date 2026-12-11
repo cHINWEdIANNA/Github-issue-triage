@@ -1,0 +1,28 @@
+name: Sort new issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    run-on: ubuntu-latest
+      steps:
+        -uses: actions/github-script@v8
+        with:
+        script: |
+          const title = context.payload.issue.title;
+          cont label = title.toLowerCase().startsWith('[bug]')
+          ? 'bug'
+          : 'needs-triage';
+
+          await github.rest.issues.addLables({
+            ...context.repo,
+            issue_number: context.issue.number,
+            lables:[label]
+            });
+
+            core.info(`Applied ${label} to issue #${context.issue.number}`);
