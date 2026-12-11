@@ -5,7 +5,7 @@ on:
     types: [opened]
 
 permissions:
-issues: write
+  issues: write
 
 jobs:
   triage:
@@ -23,6 +23,6 @@ jobs:
               ...context.repo,
               issue_number: context.issue.number,
               labels: [label]
-            })
+            });
 
             core.info(`Applied ${label} to issue #${context.issue.number}`);
