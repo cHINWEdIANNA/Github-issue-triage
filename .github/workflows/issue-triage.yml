@@ -8,21 +8,21 @@ permissions:
 issues: write
 
 jobs:
-triage:
-runs-on: ubuntu-latest
-steps:
-- uses: actions/github-script@v8
-with:
-script: |
-const title = context.payload.issue.title;
-const label = title.toLowerCase().startsWith('[bug]')
-? 'bug'
-: 'needs-triage';
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const title = context.payload.issue.title;
+            const label = title.toLowerCase().startsWith('[bug]')
+              ? 'bug'
+              : 'needs-triage';
 
-await github.rest.issues.addLabels({
-...context.repo,
-issue_number: context.issue.number,
-labels: [label]
-})
+            await github.rest.issues.addLabels({
+              ...context.repo,
+              issue_number: context.issue.number,
+              labels: [label]
+            })
 
             core.info(`Applied ${label} to issue #${context.issue.number}`);
